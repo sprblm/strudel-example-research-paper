@@ -7,9 +7,13 @@ import {
   Stack,
   Typography,
 } from '@mui/material';
-import { createFileRoute } from '@tanstack/react-router';
-import { AppLink } from '../components/AppLink';
+import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { useCallback, useEffect, useRef } from 'react';
+import { DatasetSelector } from '../components/DatasetSelector';
+import { FilterPanel } from '../components/FilterPanel';
 import { ImageWrapper } from '../components/ImageWrapper';
+import { InfoPanel } from '../components/InfoPanel';
+import { VisualizationArea } from '../components/visualizations/VisualizationArea';
 import { cleanPath } from '../utils/queryParams.utils';
 
 export const Route = createFileRoute('/')({
@@ -20,6 +24,43 @@ export const Route = createFileRoute('/')({
  * Home page component that renders at the root route /
  */
 function Index() {
+  const navigate = useNavigate({ from: '/' });
+  const workspaceRef = useRef<HTMLDivElement | null>(null);
+
+  const focusWorkspace = useCallback((behavior: ScrollBehavior = 'smooth') => {
+    const workspaceElement = workspaceRef.current;
+    if (!workspaceElement) {
+      return;
+    }
+
+    workspaceElement.scrollIntoView({ behavior, block: 'start' });
+    workspaceElement.focus({ preventScroll: true });
+  }, []);
+
+  const handleOpenWorkspace = useCallback(() => {
+    navigate({ to: '/', hash: 'workspace', replace: false });
+    focusWorkspace('smooth');
+  }, [focusWorkspace, navigate]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') {
+      return;
+    }
+
+    const handleHashChange = () => {
+      if (window.location.hash === '#workspace') {
+        focusWorkspace('auto');
+      }
+    };
+
+    handleHashChange();
+    window.addEventListener('hashchange', handleHashChange);
+
+    return () => {
+      window.removeEventListener('hashchange', handleHashChange);
+    };
+  }, [focusWorkspace]);
+
   const featureSections = [
     {
       eyebrow: 'Dataset provenance',
@@ -102,11 +143,11 @@ function Index() {
                   alignItems={{ xs: 'stretch', sm: 'center' }}
                 >
                   <Button
-                    component={AppLink}
-                    to="/wine-explorer"
                     variant="contained"
                     size="large"
                     color="primary"
+                    type="button"
+                    onClick={handleOpenWorkspace}
                   >
                     Open analysis workspace
                   </Button>
@@ -259,6 +300,61 @@ function Index() {
                 </Typography>
               </Box>
             ))}
+          </Box>
+          <Box
+            component="section"
+            sx={{
+              borderRadius: 3,
+              border: (theme) => `1px solid ${theme.palette.divider}`,
+              p: { xs: 3, md: 4 },
+              backgroundColor: (theme) => theme.palette.background.paper,
+            }}
+          >
+            <Stack spacing={3}>
+              <Stack spacing={1}>
+                <Typography variant="overline" color="text.secondary">
+                  Interactive workspace
+                </Typography>
+                <Typography variant="h4" component="h2">
+                  Analyze the Vinho Verde datasets in place
+                </Typography>
+                <Typography variant="body1" color="text.secondary">
+                  Explore dataset selections, filters, reference details, and
+                  visualizations without leaving the landing experience.
+                </Typography>
+              </Stack>
+              <Box
+                id="workspace"
+                ref={workspaceRef}
+                tabIndex={-1}
+                aria-label="Wine Explorer interactive workspace"
+                sx={{
+                  outline: 'none',
+                }}
+              >
+                <Grid container spacing={3}>
+                  <Grid item xs={12}>
+                    <DatasetSelector />
+                  </Grid>
+                  <Grid item xs={12} md={4}>
+                    <Stack spacing={3}>
+                      <FilterPanel />
+                      <InfoPanel />
+                    </Stack>
+                  </Grid>
+                  <Grid item xs={12} md={8}>
+                    <Box
+                      sx={{
+                        height: { xs: 400, md: 600 },
+                        width: '100%',
+                      }}
+                    >
+                      <VisualizationArea />
+                    </Box>
+                  </Grid>
+                </Grid>
+              </Box>
+            </Stack>
           </Box>
           <Box
             sx={{
