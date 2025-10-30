@@ -5,6 +5,7 @@ import { WineDataContext } from '../../../src/context/WineDataContext';
 import { WineDataSet } from '../../../src/types/wine';
 import { WineDataPoint, DatasetInfo } from '../../../src/types/wine.types';
 import { DatasetLoadMetrics } from '../../../src/data/WineDataManager';
+import { PHYSICOCHEMICAL_ATTRIBUTES } from '../../../src/data/researchContext';
 
 describe('InfoPanel', () => {
   const mockWineData: WineDataPoint[] = [
@@ -173,5 +174,28 @@ describe('InfoPanel', () => {
     );
 
     expect(screen.getByText('Updating...')).toBeInTheDocument();
+  });
+
+  it('lists the physicochemical attributes defined by the research context', () => {
+    render(
+      <WineDataContext.Provider value={mockContext}>
+        <InfoPanel />
+      </WineDataContext.Provider>
+    );
+
+    expect(
+      screen.getByRole('heading', {
+        name: /Physicochemical attributes tracked in the study/i,
+      })
+    ).toBeInTheDocument();
+
+    const definitions = document.querySelectorAll('dd');
+    expect(definitions).toHaveLength(11);
+
+    PHYSICOCHEMICAL_ATTRIBUTES.forEach((attribute) => {
+      expect(
+        screen.getByText(attribute.description, { selector: 'dd' })
+      ).toBeInTheDocument();
+    });
   });
 });

@@ -4,6 +4,7 @@ import { VisualizationArea } from '../../../src/components/visualizations/Visual
 import { WineDataContext } from '../../../src/context/WineDataContext';
 import { WineDataSet } from '../../../src/types/wine';
 import { WineDataPoint } from '../../../src/types/wine.types';
+import { QUALITY_SCORE_CONTEXT } from '../../../src/data/researchContext';
 
 const mockSwitchDataset = vi.fn();
 const mockUpdateFilters = vi.fn();
@@ -101,5 +102,23 @@ describe('VisualizationArea accessibility', () => {
     expect(liveRegion).toHaveTextContent(
       /no records match the current filters/i
     );
+  });
+
+  it('avoids duplicate live regions while exposing the research note', () => {
+    renderWithContext();
+
+    const statuses = screen.getAllByRole('status');
+    expect(statuses).toHaveLength(1);
+
+    const researchNote = screen.getByText(QUALITY_SCORE_CONTEXT.description, {
+      exact: false,
+    }) as HTMLElement;
+    expect(researchNote).not.toHaveAttribute('role');
+
+    const visualizationRegion = screen.getByRole('region', {
+      name: /visualization/i,
+    });
+    const describedBy = visualizationRegion.getAttribute('aria-describedby');
+    expect(describedBy?.split(' ')).toContain(researchNote.id);
   });
 });

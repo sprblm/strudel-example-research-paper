@@ -11,6 +11,7 @@ import {
   Button,
 } from '@mui/material';
 import { WineDataContext } from '../context/WineDataContext';
+import { PHYSICOCHEMICAL_ATTRIBUTES } from '../data/researchContext';
 
 export interface InfoPanelProps {
   className?: string;
@@ -23,6 +24,7 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({ className }) => {
   const context = useContext(WineDataContext);
   const sectionLabelId = useId();
   const statusId = useId();
+  const attributesLabelId = useId();
 
   if (!context) {
     return <CircularProgress />;
@@ -176,6 +178,51 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({ className }) => {
                 )}
               </Typography>
             )}
+            <Box
+              component="section"
+              aria-labelledby={attributesLabelId}
+              sx={{
+                pt: 1.5,
+                borderTop: (theme) => `1px solid ${theme.palette.divider}`,
+              }}
+            >
+              <Typography
+                variant="subtitle2"
+                component="h4"
+                gutterBottom
+                id={attributesLabelId}
+              >
+                Physicochemical attributes tracked in the study
+              </Typography>
+              <Box
+                component="dl"
+                sx={{
+                  display: 'grid',
+                  gap: 1,
+                  gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' },
+                }}
+              >
+                {PHYSICOCHEMICAL_ATTRIBUTES.map((attribute) => (
+                  <Box key={attribute.id} component="div" sx={{ mb: 0.5 }}>
+                    <Typography
+                      component="dt"
+                      variant="subtitle2"
+                      sx={{ color: 'text.primary' }}
+                    >
+                      {attribute.label}
+                    </Typography>
+                    <Typography
+                      component="dd"
+                      variant="body2"
+                      color="text.secondary"
+                      sx={{ m: 0 }}
+                    >
+                      {attribute.description}
+                    </Typography>
+                  </Box>
+                ))}
+              </Box>
+            </Box>
           </Stack>
         )}
       </CardContent>

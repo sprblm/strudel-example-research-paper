@@ -5,6 +5,7 @@ import { DatasetSelector } from '../../../src/components/DatasetSelector';
 import { WineDataContext } from '../../../src/context/WineDataContext';
 import { WineDataSet } from '../../../src/types/wine';
 import { WineDataPoint } from '../../../src/types/wine.types';
+import { RESEARCH_DATASET_SUMMARY } from '../../../src/data/researchContext';
 
 const mockSwitchDataset = vi.fn();
 const mockRetryLoad = vi.fn();
@@ -142,5 +143,27 @@ describe('DatasetSelector', () => {
     await user.keyboard('[ArrowRight]');
     await user.click(whiteButton);
     expect(mockSwitchDataset).toHaveBeenCalledWith('white');
+  });
+
+  it('surfaces sample sizes and a canonical UCI data link', () => {
+    renderWithContext();
+
+    const sampleText = screen.getByText(/sample sizes:/i);
+    expect(sampleText).toHaveTextContent(
+      RESEARCH_DATASET_SUMMARY.sampleSizes.red.toLocaleString()
+    );
+    expect(sampleText).toHaveTextContent(
+      RESEARCH_DATASET_SUMMARY.sampleSizes.white.toLocaleString()
+    );
+
+    const uciLink = screen.getByRole('link', {
+      name: /UCI Machine Learning Repository/i,
+    });
+    expect(uciLink).toHaveAttribute(
+      'href',
+      RESEARCH_DATASET_SUMMARY.uciDatasetUrl
+    );
+    expect(uciLink).toHaveAttribute('target', '_blank');
+    expect(uciLink).toHaveAttribute('rel', 'noreferrer');
   });
 });

@@ -21,6 +21,7 @@ import {
   Skeleton,
   Alert,
   Button,
+  Link,
 } from '@mui/material';
 import { WineDataContext } from '../../context/WineDataContext';
 import { HistogramPlot } from './HistogramPlot';
@@ -28,11 +29,13 @@ import { ScatterPlot } from './ScatterPlot';
 import { WineDataPoint } from '../../types/wine.types';
 import { useDelayedVisibility } from '../../hooks/useDelayedVisibility';
 import { useAccessibility } from '../../context/AccessibilityContext';
+import { QUALITY_SCORE_CONTEXT } from '../../data/researchContext';
 
 export const VisualizationArea: React.FC = () => {
   const context = useContext(WineDataContext);
   const regionLabelId = useId();
   const descriptionId = useId();
+  const qualityNoteId = useId();
   const { announce } = useAccessibility();
   const hasAnnounced = useRef(false);
 
@@ -221,7 +224,7 @@ export const VisualizationArea: React.FC = () => {
       component="section"
       role="region"
       aria-labelledby={regionLabelId}
-      aria-describedby={descriptionId}
+      aria-describedby={`${descriptionId} ${qualityNoteId}`}
       sx={{ width: '100%', height: '100%' }}
       aria-busy={loading}
     >
@@ -241,6 +244,23 @@ export const VisualizationArea: React.FC = () => {
             {datasetReady
               ? `${visualizationSummary} Dataset: ${currentDataset} wine.`
               : 'Dataset is preparing. Visualization controls are disabled.'}
+          </Typography>
+          <Typography
+            variant="body2"
+            component="p"
+            color="text.secondary"
+            id={qualityNoteId}
+            sx={{ maxWidth: 720 }}
+          >
+            {QUALITY_SCORE_CONTEXT.description}{' '}
+            <Link
+              href={QUALITY_SCORE_CONTEXT.citationUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {QUALITY_SCORE_CONTEXT.citationLabel}
+            </Link>{' '}
+            documents the sensory panel benchmarks used in this workspace.
           </Typography>
         </Stack>
         <Stack

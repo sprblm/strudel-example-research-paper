@@ -4,6 +4,7 @@ import { VisualizationArea } from '../../../src/components/visualizations/Visual
 import { WineDataContext } from '../../../src/context/WineDataContext';
 import { WineDataSet } from '../../../src/types/wine';
 import { WineDataPoint } from '../../../src/types/wine.types';
+import { QUALITY_SCORE_CONTEXT } from '../../../src/data/researchContext';
 
 // Mock Plotly.js to avoid actual rendering issues in tests
 vi.mock('react-plotly.js', () => ({
@@ -197,6 +198,30 @@ describe('VisualizationArea', () => {
     expect(screen.getByRole('button', { name: /histogram/i })).toHaveClass(
       'Mui-selected'
     );
+  });
+
+  it('surfaces the quality score explanation with a citation link', () => {
+    renderWithContext();
+
+    const researchNote = screen.getByText(QUALITY_SCORE_CONTEXT.description, {
+      exact: false,
+    }) as HTMLElement;
+    expect(researchNote).toBeInTheDocument();
+
+    const citationLink = screen.getByRole('link', {
+      name: QUALITY_SCORE_CONTEXT.citationLabel,
+    });
+    expect(citationLink).toHaveAttribute(
+      'href',
+      QUALITY_SCORE_CONTEXT.citationUrl
+    );
+
+    const visualizationRegion = screen.getByRole('region', {
+      name: /visualization/i,
+    });
+    const describedBy = visualizationRegion.getAttribute('aria-describedby');
+    expect(describedBy).toBeTruthy();
+    expect(describedBy?.split(' ')).toContain(researchNote.id);
   });
 
   it('renders error message when dataset load fails', () => {

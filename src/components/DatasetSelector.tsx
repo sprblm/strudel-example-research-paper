@@ -9,10 +9,12 @@ import {
   Button,
   Skeleton,
   Box,
+  Link,
 } from '@mui/material';
 import { WineDataContext } from '../context/WineDataContext';
 import { useDelayedVisibility } from '../hooks/useDelayedVisibility';
 import { useAccessibility } from '../context/AccessibilityContext';
+import { RESEARCH_DATASET_SUMMARY } from '../data/researchContext';
 
 export interface DatasetSelectorProps {
   className?: string;
@@ -89,6 +91,13 @@ export const DatasetSelector: React.FC<DatasetSelectorProps> = ({
   ]);
 
   const initialRender = useRef(true);
+  const sampleSizeDescription = useMemo(() => {
+    const redCount = RESEARCH_DATASET_SUMMARY.sampleSizes.red.toLocaleString();
+    const whiteCount =
+      RESEARCH_DATASET_SUMMARY.sampleSizes.white.toLocaleString();
+
+    return `Sample sizes: ${redCount} red wines; ${whiteCount} white wines.`;
+  }, []);
 
   useEffect(() => {
     if (initialRender.current) {
@@ -318,6 +327,17 @@ export const DatasetSelector: React.FC<DatasetSelectorProps> = ({
         color="text.secondary"
       >
         {statusMessage}
+      </Typography>
+      <Typography variant="body2" component="p" color="text.secondary">
+        {sampleSizeDescription}{' '}
+        <Link
+          href={RESEARCH_DATASET_SUMMARY.uciDatasetUrl}
+          target="_blank"
+          rel="noreferrer"
+        >
+          UCI Machine Learning Repository
+        </Link>
+        .
       </Typography>
     </Stack>
   );
