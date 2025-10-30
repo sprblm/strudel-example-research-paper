@@ -61,33 +61,6 @@ function Index() {
     };
   }, [focusWorkspace]);
 
-  const featureSections = [
-    {
-      eyebrow: 'Dataset provenance',
-      title: 'Direct from the Portuguese Vinho Verde study',
-      description:
-        'Explore the red and white wine quality datasets captured for the Vinho Verde research, complete with all 11 physicochemical measurements and panel quality scores.',
-    },
-    {
-      eyebrow: 'Academic rigor',
-      title: 'Reproduce the regression-based quality prediction',
-      description:
-        'Filter and analyze the same physicochemical variables used in the published study so learners can recreate the modelling pipeline and interrogate the resulting predictions.',
-    },
-    {
-      eyebrow: 'Visual exploration',
-      title: 'Histograms and scatter plots for comparison',
-      description:
-        'Parallel views allow facilitators to contrast distributions and correlations in real time, reinforcing interpretive skills with the quantitative foundation of the original research.',
-    },
-    {
-      eyebrow: 'Accessibility',
-      title: 'High-contrast toggles with narrated feedback',
-      description:
-        'Help, narration, and high-contrast controls sit within the visualization frame so accessibility conversations can unfold alongside the data story from the original study.',
-    },
-  ];
-
   const workflowSteps = [
     {
       step: '1',
@@ -132,10 +105,9 @@ function Index() {
                   }}
                 >
                   This interactive lab builds on the published Vinho Verde wine
-                  quality study, inviting you to work directly with the
-                  underlying measurements. Explore both datasets, reproduce
-                  scientific analyses, and stress-test the models with new
-                  scenarios.
+                  quality study so you can work directly with the underlying
+                  measurements. Explore both datasets, rerun the original
+                  analyses, or stress-test the model with new scenarios.
                 </Typography>
                 <Stack
                   direction={{ xs: 'column', sm: 'row' }}
@@ -149,7 +121,7 @@ function Index() {
                     type="button"
                     onClick={handleOpenWorkspace}
                   >
-                    Open analysis workspace
+                    Jump to visualization
                   </Button>
                   <Button
                     component="a"
@@ -264,43 +236,11 @@ function Index() {
               color="text.secondary"
               sx={{ maxWidth: 720 }}
             >
-              Every feature is grounded in the same measurements and modelling
-              approach as the published study, so faculty and students can
-              reproduce analyses, validate findings, and critique the pipeline
-              with confidence.
+              This sandbox uses the same measurements and regression recipe as
+              the published study, letting you reproduce the original results or
+              push the model with new filter combinations.
             </Typography>
           </Stack>
-          <Box
-            sx={{
-              display: 'grid',
-              gap: { xs: 3, md: 4 },
-              gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
-            }}
-          >
-            {featureSections.map((feature) => (
-              <Box
-                key={feature.title}
-                sx={{
-                  borderTop: (theme) => `1px solid ${theme.palette.divider}`,
-                  pt: { xs: 2.5, md: 3 },
-                }}
-              >
-                <Typography variant="caption" color="text.secondary">
-                  {feature.eyebrow}
-                </Typography>
-                <Typography variant="subtitle1" sx={{ mt: 1 }}>
-                  {feature.title}
-                </Typography>
-                <Typography
-                  variant="body2"
-                  color="text.secondary"
-                  sx={{ mt: 1.5 }}
-                >
-                  {feature.description}
-                </Typography>
-              </Box>
-            ))}
-          </Box>
           <Box
             component="section"
             sx={{
@@ -313,14 +253,10 @@ function Index() {
             <Stack spacing={3}>
               <Stack spacing={1}>
                 <Typography variant="overline" color="text.secondary">
-                  Interactive workspace
+                  Visualization
                 </Typography>
                 <Typography variant="h4" component="h2">
                   Analyze the Vinho Verde datasets in place
-                </Typography>
-                <Typography variant="body1" color="text.secondary">
-                  Explore dataset selections, filters, reference details, and
-                  visualizations without leaving the landing experience.
                 </Typography>
               </Stack>
               <Box
