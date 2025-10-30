@@ -66,13 +66,13 @@ function Index() {
       eyebrow: 'Dataset provenance',
       title: 'Direct from the Portuguese Vinho Verde study',
       description:
-        'Explore the red and white wine quality datasets from the original research by Cortez et al. (2009) on "Modeling wine preferences by data mining from physicochemical properties", including all 11 physicochemical measurements with quality scores.',
+        'Explore the red and white wine quality datasets captured for the Vinho Verde research, complete with all 11 physicochemical measurements and panel quality scores.',
     },
     {
       eyebrow: 'Academic rigor',
       title: 'Reproduce the regression-based quality prediction',
       description:
-        'Filter and analyze the same physicochemical variables used in the original study, allowing students to reproduce and critique the methodology used to predict wine quality ratings.',
+        'Filter and analyze the same physicochemical variables used in the published study so learners can recreate the modelling pipeline and interrogate the resulting predictions.',
     },
     {
       eyebrow: 'Visual exploration',
@@ -93,19 +93,19 @@ function Index() {
       step: '1',
       title: 'Select wine type',
       description:
-        'Choose between the red and white Vinho Verde datasets from the Cortez et al. study to explore the physicochemical properties examined in the original research.',
+        'Choose between the red and white Vinho Verde datasets to compare how the two vintages behave under identical measurements.',
     },
     {
       step: '2',
       title: 'Filter physicochemical ranges',
       description:
-        'Adjust parameters like fixed acidity, volatile acidity, citric acid, and alcohol content to investigate how these variables correlate with quality ratings in the original study.',
+        'Adjust parameters like fixed acidity, volatile acidity, citric acid, and alcohol content to investigate how these variables correlate with quality ratings.',
     },
     {
       step: '3',
       title: 'Analyze quality predictions',
       description:
-        'Examine how the 11 physicochemical measurements relate to quality scores to understand the modeling approach used in the original research.',
+        'Examine how the 11 physicochemical measurements relate to quality scores to understand the regression approach that drives the published findings.',
     },
   ];
 
@@ -131,11 +131,11 @@ function Index() {
                     color: 'text.secondary',
                   }}
                 >
-                  This interface accompanies the original research by Cortez et
-                  al. (2009) on "Modeling wine preferences by data mining from
-                  physicochemical properties". Students can explore the red and
-                  white wine quality datasets to understand the methodology and
-                  reproduce analyses from the study.
+                  This interactive lab builds on the published Vinho Verde wine
+                  quality study, inviting you to work directly with the
+                  underlying measurements. Explore both datasets, reproduce
+                  scientific analyses, and stress-test the models with new
+                  scenarios.
                 </Typography>
                 <Stack
                   direction={{ xs: 'column', sm: 'row' }}
@@ -264,10 +264,10 @@ function Index() {
               color="text.secondary"
               sx={{ maxWidth: 720 }}
             >
-              Each section foregrounds the methodology from Cortez et al. (2009)
-              so faculty and students can reproduce analyses, validate findings,
-              and critique the modeling approach using the same physicochemical
-              datasets.
+              Every feature is grounded in the same measurements and modelling
+              approach as the published study, so faculty and students can
+              reproduce analyses, validate findings, and critique the pipeline
+              with confidence.
             </Typography>
           </Stack>
           <Box
