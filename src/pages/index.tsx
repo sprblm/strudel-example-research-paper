@@ -101,7 +101,6 @@ function Index() {
                     maxWidth: 560,
                     borderRadius: 3,
                     overflow: 'hidden',
-                    backgroundColor: (theme) => theme.palette.grey[100],
                   }}
                 >
                   <img
