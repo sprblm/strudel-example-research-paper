@@ -95,6 +95,23 @@ function Index() {
           <Grid container spacing={{ xs: 4, md: 8 }} alignItems="flex-start">
             <Grid item xs={12} md={7}>
               <Stack spacing={3} sx={{ maxWidth: 640 }}>
+                <ImageWrapper
+                  width="100%"
+                  sx={{
+                    maxWidth: 560,
+                    borderRadius: 3,
+                    overflow: 'hidden',
+                    backgroundColor: (theme) => theme.palette.grey[100],
+                  }}
+                >
+                  <img
+                    src={cleanPath(
+                      `${import.meta.env.BASE_URL}images/wine-header-image.png`
+                    )}
+                    alt="Red, white, and rosé wine samples arranged for tasting"
+                    loading="lazy"
+                  />
+                </ImageWrapper>
                 <Typography component="h1" variant="h1" sx={{ maxWidth: 620 }}>
                   Interactive lab for the Vinho Verde wine dataset
                 </Typography>
