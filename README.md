@@ -10,6 +10,10 @@ Wine Explorer is a Strudel Kit demo that showcases a client-side data exploratio
 - Review dataset metadata, citation details, and filtered record counts in an info panel optimized for assistive technology.
 - Ship as a static, client-only bundle that runs entirely in the browser and can be deployed to any static host.
 
+### Screenshots
+
+![Home page](/images/home.gif)
+
 ## Prerequisites
 
 - Node.js ^18.18.0 or >=20.0.0 (matches the `engines` field)
